@@ -1,0 +1,11 @@
+const r = require('express').Router();
+const c = require('../controllers/menu.controller');
+const { protect, adminOnly } = require('../middleware/auth.middleware');
+const upload = require('../middleware/upload.middleware');
+r.get('/', c.getAll);
+r.get('/:id', c.getById);
+r.post('/', protect, adminOnly, upload.single('image'), c.create);
+r.put('/:id', protect, adminOnly, upload.single('image'), c.update);
+r.delete('/:id', protect, adminOnly, c.delete);
+r.patch('/:id/toggle', protect, adminOnly, c.toggleAvailability);
+module.exports = r;

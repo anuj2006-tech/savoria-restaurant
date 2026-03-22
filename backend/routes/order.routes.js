@@ -1,0 +1,12 @@
+const r = require('express').Router();
+const c = require('../controllers/order.controller');
+const { protect, staffAndAdmin } = require('../middleware/auth.middleware');
+r.use(protect);
+r.get('/', staffAndAdmin, c.getAll);
+r.get('/my', c.getMyOrders);
+r.get('/:id', c.getById);
+r.post('/', c.create);
+r.patch('/:id/status', staffAndAdmin, c.updateStatus);
+r.post('/:id/items', staffAndAdmin, c.addItems);
+r.patch('/:id/cancel', c.cancel);
+module.exports = r;

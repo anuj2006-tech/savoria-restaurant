@@ -1,0 +1,14 @@
+const r = require('express').Router();
+const rateLimit = require('express-rate-limit');
+const c = require('../controllers/auth.controller');
+const { protect, adminOnly } = require('../middleware/auth.middleware');
+const { validateSignup, validateLogin, validateRefreshToken } = require('../middleware/validate.middleware');
+const lim = rateLimit({ windowMs:15*60*1000, max:10, skipSuccessfulRequests:true, message:{success:false,message:'Too many attempts.'} });
+r.post('/signup',  lim, validateSignup, c.signup);
+r.post('/login',   lim, validateLogin,  c.login);
+r.post('/refresh', validateRefreshToken, c.refreshToken);
+r.get ('/me',      protect, c.getMe);
+r.post('/logout',  protect, c.logout);
+r.patch('/change-password', protect, c.changePassword);
+r.post('/admin/create-staff', protect, adminOnly, validateSignup, c.createStaff);
+module.exports = r;

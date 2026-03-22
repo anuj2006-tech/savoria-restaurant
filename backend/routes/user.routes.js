@@ -1,0 +1,10 @@
+const r = require('express').Router();
+const c = require('../controllers/user.controller');
+const { protect, adminOnly, staffAndAdmin } = require('../middleware/auth.middleware');
+r.use(protect);
+r.get('/stats', adminOnly, c.getStats);
+r.get('/', adminOnly, c.getAll);
+r.get('/:id', staffAndAdmin, c.getById);
+r.patch('/:id', adminOnly, c.update);
+r.delete('/:id', adminOnly, c.deactivate);
+module.exports = r;

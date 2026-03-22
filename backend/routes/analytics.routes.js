@@ -1,0 +1,10 @@
+const r = require('express').Router();
+const c = require('../controllers/analytics.controller');
+const { protect, adminOnly } = require('../middleware/auth.middleware');
+r.use(protect, adminOnly);
+r.get('/summary', c.getSummary);
+r.get('/daily-revenue', c.getDailyRevenue);
+r.get('/top-items', c.getTopItems);
+r.get('/orders-by-status', c.getOrdersByStatus);
+r.get('/revenue-by-category', c.getRevenueByCategory);
+module.exports = r;

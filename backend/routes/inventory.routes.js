@@ -1,0 +1,11 @@
+const r = require('express').Router();
+const c = require('../controllers/inventory.controller');
+const { protect, adminOnly } = require('../middleware/auth.middleware');
+r.use(protect, adminOnly);
+r.get('/', c.getAll);
+r.get('/low-stock', c.getLowStock);
+r.post('/', c.create);
+r.put('/:id', c.update);
+r.delete('/:id', c.delete);
+r.patch('/:id/restock', c.restock);
+module.exports = r;
